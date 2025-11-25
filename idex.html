@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Interaction</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      padding: 30px;
+    }
+    .container {
+      background: white;
+      padding: 20px;
+      max-width: 400px;
+      margin: auto;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input, button, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    #response, #finalMessage {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Simple Interaction</h2>
+
+    <input type="text" id="nameInput" placeholder="Enter your name">
+    <button onclick="askMoney()">Submit Name</button>
+
+    <p id="response"></p>
+
+    <!-- Money question -->
+    <div id="moneySection" style="display:none;">
+      <select id="moneySelect">
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+      </select>
+      <button onclick="finalOutput()">Submit</button>
+    </div>
+
+    <p id="finalMessage"></p>
+
+    <!-- Last confirmation -->
+    <div id="lastSection" style="display:none;">
+      <select id="lastSelect">
+        <option value="ok">OK</option>
+        <option value="no">No</option>
+      </select>
+      <button onclick="lastOutput()">Submit</button>
+    </div>
+
+  </div>
+
+  <script>
+    function askMoney() {
+      const name = document.getElementById("nameInput").value;
+
+      if (name.trim() === "") return;
+
+      document.getElementById("response").innerText =
+        `How is you ${name}? Do you have money?`;
+
+      document.getElementById("moneySection").style.display = "block";
+    }
+
+    function finalOutput() {
+      const name = document.getElementById("nameInput").value;
+      const money = document.getElementById("moneySelect").value;
+
+      if (money === "yes") {
+        document.getElementById("finalMessage").innerText =
+          `Send me 500 to 0797081831, I will refund ${name}.`;
+      } else {
+        document.getElementById("finalMessage").innerText =
+          `Come, I spoil you.`;
+      }
+
+      document.getElementById("lastSection").style.display = "block";
+    }
+
+    function lastOutput() {
+      const name = document.getElementById("nameInput").value;
+      const reply = document.getElementById("lastSelect").value;
+
+      if (reply === "ok") {
+        document.getElementById("finalMessage").innerText =
+          `Thank you ${name}.`;
+      } else {
+        document.getElementById("finalMessage").innerText =
+          `Fine.`;
+      }
+    }
+  </script>
+
+</body>
+</html>
